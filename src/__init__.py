@@ -1,0 +1,1 @@
+"""KnowFlow AI: documentation-grounded FastAPI assistance."""

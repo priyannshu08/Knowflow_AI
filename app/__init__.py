@@ -1,0 +1,1 @@
+"""Local Gradio application and feedback storage."""
