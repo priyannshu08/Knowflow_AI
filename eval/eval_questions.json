@@ -1,0 +1,468 @@
+[
+  {
+    "id": 1,
+    "question": "How do I instantiate the FastAPI application object?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+    "expected_section": "Step 2: create a `FastAPI` \"instance\"",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/first-steps/#step-2-create-a-fastapi-instance",
+    "expected_answer": "Import FastAPI and create app = FastAPI()."
+  },
+  {
+    "id": 2,
+    "question": "How is a GET path operation declared with a decorator?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+    "expected_section": "Define a *path operation decorator*",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/first-steps/#define-a-path-operation-decorator",
+    "expected_answer": "Use @app.get() with a path above the function."
+  },
+  {
+    "id": 3,
+    "question": "How are integer path parameters parsed and validated?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/path-params/",
+    "expected_section": "Path parameters with types",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/path-params/#path-parameters-with-types",
+    "expected_answer": "Annotate the path parameter as int."
+  },
+  {
+    "id": 4,
+    "question": "Why should a fixed path be declared before a parameterized path?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/path-params/",
+    "expected_section": "Order matters",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/path-params/#order-matters",
+    "expected_answer": "Routes are evaluated in declaration order."
+  },
+  {
+    "id": 5,
+    "question": "How do Enum members constrain a path parameter's accepted values?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/path-params/",
+    "expected_section": "Predefined values",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/path-params/#predefined-values",
+    "expected_answer": "Use a string Enum type for predefined path values."
+  },
+  {
+    "id": 6,
+    "question": "What makes a non-path function argument a query parameter?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/query-params/",
+    "expected_section": "Query Parameters",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/query-params/#query-parameters",
+    "expected_answer": "Function parameters not in the path are interpreted as query parameters."
+  },
+  {
+    "id": 7,
+    "question": "How can a query parameter be optional with a None default?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/query-params/",
+    "expected_section": "Optional parameters",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/query-params/#optional-parameters",
+    "expected_answer": "Declare an optional type and assign None as its default."
+  },
+  {
+    "id": 8,
+    "question": "What does FastAPI do with a boolean query parameter?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/query-params/",
+    "expected_section": "Query parameter type conversion",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/query-params/#query-parameter-type-conversion",
+    "expected_answer": "It converts supported text values into a Python boolean."
+  },
+  {
+    "id": 9,
+    "question": "How do I declare the schema of a JSON request body?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/body/",
+    "expected_section": "Create your data model",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/body/#create-your-data-model",
+    "expected_answer": "Declare a Pydantic BaseModel with typed fields."
+  },
+  {
+    "id": 10,
+    "question": "How can a handler receive path, query and body values together?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/body/",
+    "expected_section": "Request body + path + query parameters",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/body/#request-body-path-query-parameters",
+    "expected_answer": "FastAPI distinguishes path parameters, simple query values and Pydantic body models."
+  },
+  {
+    "id": 11,
+    "question": "How can I cap the length of a string query parameter?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/",
+    "expected_section": "Add `Query` to `Annotated` in the `q` parameter",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#add-query-to-annotated-in-the-q-parameter",
+    "expected_answer": "Use Annotated with Query(max_length=...)."
+  },
+  {
+    "id": 12,
+    "question": "How do I set numeric bounds on a path parameter?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/",
+    "expected_section": "Number validations: greater than or equal",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-or-equal",
+    "expected_answer": "Use Path with ge or other numeric bounds."
+  },
+  {
+    "id": 13,
+    "question": "How can I accept several Pydantic models in a request body?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/body-multiple-params/",
+    "expected_section": "Multiple body parameters",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/body-multiple-params/#multiple-body-parameters",
+    "expected_answer": "Declare multiple body model parameters; parameter names become body keys."
+  },
+  {
+    "id": 14,
+    "question": "How are validation constraints attached to model fields?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/body-fields/",
+    "expected_section": "Declare model attributes",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/body-fields/#declare-model-attributes",
+    "expected_answer": "Use Pydantic Field to attach constraints to model attributes."
+  },
+  {
+    "id": 15,
+    "question": "How can a request model contain a nested model?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/body-nested-models/",
+    "expected_section": "Nested Models",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/body-nested-models/#nested-models",
+    "expected_answer": "Use another Pydantic model as an attribute's type."
+  },
+  {
+    "id": 16,
+    "question": "How are incoming cookies declared in a path operation?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/cookie-params/",
+    "expected_section": "Declare `Cookie` parameters",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/cookie-params/#declare-cookie-parameters",
+    "expected_answer": "Use Cookie for cookie parameters."
+  },
+  {
+    "id": 17,
+    "question": "How do I declare an HTTP header parameter?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/header-params/",
+    "expected_section": "Declare `Header` parameters",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/header-params/#declare-header-parameters",
+    "expected_answer": "Use Header for header parameters."
+  },
+  {
+    "id": 18,
+    "question": "Why should a response model exclude password fields?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/response-model/",
+    "expected_section": "Return the same input data",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/response-model/#return-the-same-input-data",
+    "expected_answer": "Returning the input model can leak the password; use an output model."
+  },
+  {
+    "id": 19,
+    "question": "What does response_model do to output data?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/response-model/",
+    "expected_section": "`response_model` Parameter",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/response-model/#response-model-parameter",
+    "expected_answer": "It validates, documents, converts and filters output according to the response schema."
+  },
+  {
+    "id": 20,
+    "question": "How can a route return HTTP 201 by default?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/response-status-code/",
+    "expected_section": "Response Status Code",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/response-status-code/#response-status-code",
+    "expected_answer": "Set status_code=201 on the path operation decorator."
+  },
+  {
+    "id": 21,
+    "question": "How do I receive HTML form fields?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/request-forms/",
+    "expected_section": "Define `Form` parameters",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/request-forms/#define-form-parameters",
+    "expected_answer": "Declare form parameters using Form and install python-multipart."
+  },
+  {
+    "id": 22,
+    "question": "What are the advantages of UploadFile over bytes?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/request-files/",
+    "expected_section": "`UploadFile`",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/request-files/#uploadfile",
+    "expected_answer": "UploadFile uses a spooled file and exposes metadata and async file methods."
+  },
+  {
+    "id": 23,
+    "question": "How do I return a not-found error from a handler?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/handling-errors/",
+    "expected_section": "Raise an `HTTPException` in your code",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/handling-errors/#raise-an-httpexception-in-your-code",
+    "expected_answer": "Raise HTTPException with status_code=404 and a detail."
+  },
+  {
+    "id": 24,
+    "question": "How can I register a custom exception handler?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/handling-errors/",
+    "expected_section": "Install custom exception handlers",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/handling-errors/#install-custom-exception-handlers",
+    "expected_answer": "Register a function with app.exception_handler for the exception type."
+  },
+  {
+    "id": 25,
+    "question": "What does jsonable_encoder produce for JSON storage?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/encoder/",
+    "expected_section": "Using the `jsonable_encoder`",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/encoder/#using-the-jsonable-encoder",
+    "expected_answer": "It converts values such as models and datetime into JSON-compatible Python structures."
+  },
+  {
+    "id": 26,
+    "question": "How is a reusable dependency attached using Depends?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/dependencies/",
+    "expected_section": "Declare the dependency, in the \"dependant\"",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/dependencies/#declare-the-dependency-in-the-dependant",
+    "expected_answer": "Declare Depends with the dependency callable in the dependant's parameters."
+  },
+  {
+    "id": 27,
+    "question": "How can one dependency use another dependency?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/",
+    "expected_section": "Second dependency, \"dependable\" and \"dependant\"",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/#second-dependency-dependable-and-dependant",
+    "expected_answer": "Dependencies can declare sub-dependencies through Depends."
+  },
+  {
+    "id": 28,
+    "question": "How can dependencies run without passing their values to a route?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-in-path-operation-decorators/",
+    "expected_section": "Add `dependencies` to the *path operation decorator*",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-in-path-operation-decorators/#add-dependencies-to-the-path-operation-decorator",
+    "expected_answer": "Pass Depends objects in the decorator's dependencies list."
+  },
+  {
+    "id": 29,
+    "question": "How can I attach a dependency to every application route?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/dependencies/global-dependencies/",
+    "expected_section": "Global Dependencies",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/dependencies/global-dependencies/#global-dependencies",
+    "expected_answer": "Pass a dependencies list to FastAPI()."
+  },
+  {
+    "id": 30,
+    "question": "How does a yield dependency perform cleanup?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/",
+    "expected_section": "A database dependency with `yield`",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/#a-database-dependency-with-yield",
+    "expected_answer": "Yield the resource; cleanup after yield runs when the dependency exits."
+  },
+  {
+    "id": 31,
+    "question": "How does OAuth2PasswordBearer extract a bearer token?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/security/first-steps/",
+    "expected_section": "What it does",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/security/first-steps/#what-it-does",
+    "expected_answer": "It reads the Authorization header and extracts the Bearer token or returns an error."
+  },
+  {
+    "id": 32,
+    "question": "How can I obtain the current user through dependencies?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/security/get-current-user/",
+    "expected_section": "Create a `get_current_user` dependency",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/security/get-current-user/#create-a-get-current-user-dependency",
+    "expected_answer": "Create a get_current_user dependency that depends on the token extraction dependency."
+  },
+  {
+    "id": 33,
+    "question": "Where does middleware execute relative to the request handler?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/middleware/",
+    "expected_section": "Middleware",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/middleware/#middleware",
+    "expected_answer": "Middleware runs before the handler and can process the response afterward."
+  },
+  {
+    "id": 34,
+    "question": "How do I explicitly allow browser origins with CORS?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/cors/",
+    "expected_section": "Use `CORSMiddleware`",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/cors/#use-corsmiddleware",
+    "expected_answer": "Add CORSMiddleware and configure allow_origins."
+  },
+  {
+    "id": 35,
+    "question": "How do I schedule a task to run after sending the response?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/background-tasks/",
+    "expected_section": "Add the background task",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/background-tasks/#add-the-background-task",
+    "expected_answer": "Call add_task on BackgroundTasks with the callable and arguments."
+  },
+  {
+    "id": 36,
+    "question": "How do I organize routes in separate APIRouter modules?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/bigger-applications/",
+    "expected_section": "`APIRouter`",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/bigger-applications/#apirouter",
+    "expected_answer": "Create APIRouter instances in modules and include them in the main application."
+  },
+  {
+    "id": 37,
+    "question": "How do I mount a directory of static files?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/static-files/",
+    "expected_section": "Use `StaticFiles`",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/static-files/#use-staticfiles",
+    "expected_answer": "Mount StaticFiles with a directory and URL path."
+  },
+  {
+    "id": 38,
+    "question": "How is TestClient used to test a FastAPI endpoint?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/tutorial/testing/",
+    "expected_section": "Using `TestClient`",
+    "expected_section_url": "https://fastapi.tiangolo.com/tutorial/testing/#using-testclient",
+    "expected_answer": "Instantiate TestClient(app), call HTTP methods and assert response values."
+  },
+  {
+    "id": 39,
+    "question": "How do I override a dependency during a test?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/advanced/testing-dependencies/",
+    "expected_section": "Use the `app.dependency_overrides` attribute",
+    "expected_section_url": "https://fastapi.tiangolo.com/advanced/testing-dependencies/#use-the-app-dependency-overrides-attribute",
+    "expected_answer": "Map the original dependency to an override callable in app.dependency_overrides."
+  },
+  {
+    "id": 40,
+    "question": "How can application settings be loaded from environment variables?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/advanced/settings/",
+    "expected_section": "Create the `Settings` object",
+    "expected_section_url": "https://fastapi.tiangolo.com/advanced/settings/#create-the-settings-object",
+    "expected_answer": "Use a Pydantic Settings object whose fields are populated from environment variables."
+  },
+  {
+    "id": 41,
+    "question": "How do I manage startup and shutdown with lifespan?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/advanced/events/",
+    "expected_section": "Lifespan",
+    "expected_section_url": "https://fastapi.tiangolo.com/advanced/events/#lifespan",
+    "expected_answer": "Use an async context manager and pass it as the lifespan argument to FastAPI."
+  },
+  {
+    "id": 42,
+    "question": "How can I start several Uvicorn worker processes?",
+    "answerable": true,
+    "expected_source_page": "https://fastapi.tiangolo.com/deployment/server-workers/",
+    "expected_section": "Multiple Workers",
+    "expected_section_url": "https://fastapi.tiangolo.com/deployment/server-workers/#multiple-workers",
+    "expected_answer": "Use the --workers option with a suitable worker count."
+  },
+  {
+    "id": 43,
+    "question": "What is the exact current price of palladium on the London market?",
+    "answerable": false,
+    "expected_source_page": null,
+    "expected_section": null,
+    "expected_section_url": null,
+    "expected_answer": "Not found in the docs",
+    "unsupported_reason": "Live commodity prices are outside the FastAPI documentation.",
+    "audit_keyword": "palladium"
+  },
+  {
+    "id": 44,
+    "question": "How do I enable FastAPI's built-in automatic_invoice_settlement option?",
+    "answerable": false,
+    "expected_source_page": null,
+    "expected_section": null,
+    "expected_section_url": null,
+    "expected_answer": "Not found in the docs",
+    "unsupported_reason": "FastAPI has no documented built-in invoice-settlement option.",
+    "audit_keyword": "automatic_invoice_settlement"
+  },
+  {
+    "id": 45,
+    "question": "Which FastAPI decorator automatically proves an endpoint is GDPR compliant?",
+    "answerable": false,
+    "expected_source_page": null,
+    "expected_section": null,
+    "expected_section_url": null,
+    "expected_answer": "Not found in the docs",
+    "unsupported_reason": "Documentation does not define a decorator that proves legal compliance.",
+    "audit_keyword": "proves an endpoint"
+  },
+  {
+    "id": 46,
+    "question": "What is the official FastAPI setting named redis_cluster_self_heal?",
+    "answerable": false,
+    "expected_source_page": null,
+    "expected_section": null,
+    "expected_section_url": null,
+    "expected_answer": "Not found in the docs",
+    "unsupported_reason": "No such built-in Redis cluster repair setting is documented.",
+    "audit_keyword": "redis_cluster_self_heal"
+  },
+  {
+    "id": 47,
+    "question": "How can I set FastAPI's request_time_machine parameter to replay future requests?",
+    "answerable": false,
+    "expected_source_page": null,
+    "expected_section": null,
+    "expected_section_url": null,
+    "expected_answer": "Not found in the docs",
+    "unsupported_reason": "The named parameter is fictional and future requests cannot be replayed.",
+    "audit_keyword": "request_time_machine"
+  },
+  {
+    "id": 48,
+    "question": "What is the full text of the poem Ozymandias?",
+    "answerable": false,
+    "expected_source_page": null,
+    "expected_section": null,
+    "expected_section_url": null,
+    "expected_answer": "Not found in the docs",
+    "unsupported_reason": "Literary text is outside this documentation corpus.",
+    "audit_keyword": "ozymandias"
+  },
+  {
+    "id": 49,
+    "question": "What does FastAPI's native kafka_transaction_coordinator argument do?",
+    "answerable": false,
+    "expected_source_page": null,
+    "expected_section": null,
+    "expected_section_url": null,
+    "expected_answer": "Not found in the docs",
+    "unsupported_reason": "No native Kafka transaction coordinator argument is documented.",
+    "audit_keyword": "kafka_transaction_coordinator"
+  },
+  {
+    "id": 50,
+    "question": "How do I activate automatic_quantum_encryption in FastAPI?",
+    "answerable": false,
+    "expected_source_page": null,
+    "expected_section": null,
+    "expected_section_url": null,
+    "expected_answer": "Not found in the docs",
+    "unsupported_reason": "The named built-in encryption feature is fictional.",
+    "audit_keyword": "automatic_quantum_encryption"
+  }
+]
