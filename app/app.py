@@ -18,7 +18,7 @@ if __package__ in {None, ""}:
 import gradio as gr
 
 from src.config import ROOT, load_settings
-from src.generator import LocalGenerator, citation_urls
+from src.generator import LocalGenerator, source_urls
 from src.rag_pipeline import RAGPipeline
 
 
@@ -45,7 +45,7 @@ def save_feedback(result: dict[str, Any], rating: int, path: Path = ROOT / "app/
 
 
 def source_markdown(result: dict[str, Any]) -> str:
-    used = set(citation_urls(result["answer"]))
+    used = set(source_urls(result["answer"]))
     lines = []
     for chunk in result["retrieved_sources"]:
         role = "Cited" if chunk["section_url"] in used else "Retrieved only"
@@ -80,10 +80,13 @@ def create_app(pipeline: Any = None) -> gr.Blocks:
             result = current.answer(question)
         except (OSError, ValueError, RuntimeError) as error:
             raise gr.Error(f"Request failed: {type(error).__name__}. Check the local setup and logs.") from error
-        updated = history + [{"role": "user", "content": question}, {"role": "assistant", "content": result["answer"]}]
-        code = re.search(r"```python\s*\n(.*?)```", result["answer"], re.DOTALL)
+        label = "_AI-generated explanation based on the cited source._\n\n" if result["validation_reason"] == "grounded_explanation" else ""
+        updated = history + [{"role": "user", "content": question}, {"role": "assistant", "content": label + result["answer"]}]
+        code = re.search(r"```(python|console|json|toml)\s*\n(.*?)```", result["answer"], re.DOTALL)
+        language = {"console": "shell", "toml": None}.get(code[1], code[1]) if code else "python"
+        example = gr.update(value=code[2].strip() if code else "", language=language)
         citations = result["answer"].split("**Source**", 1)[-1].strip()
-        return "", updated, records + [result], source_markdown(result), code.group(1).strip() if code else "", citations, result["active_model"], ""
+        return "", updated, records + [result], source_markdown(result), example, citations, result["active_model"], ""
 
     def feedback(records: list[dict[str, Any]], event: gr.LikeData) -> str:
         index = event.index if isinstance(event.index, int) else event.index[0]
