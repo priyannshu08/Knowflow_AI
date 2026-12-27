@@ -26,8 +26,18 @@ class Settings:
     use_reranker: bool = field(default_factory=lambda: os.getenv("USE_RERANKER", "false").lower() == "true")
     dense_threshold: float | None = field(default_factory=lambda: optional_float("DENSE_THRESHOLD"))
     reranker_threshold: float | None = field(default_factory=lambda: optional_float("RERANKER_THRESHOLD"))
+    use_section_ranking: bool = field(default_factory=lambda: os.getenv("USE_SECTION_RANKING", "false").lower() == "true")
+    use_passage_ranking: bool = field(default_factory=lambda: os.getenv("USE_PASSAGE_RANKING", "false").lower() == "true")
+    use_grounded_fallback: bool = field(default_factory=lambda: os.getenv("USE_GROUNDED_FALLBACK", "false").lower() == "true")
+    use_hierarchical_retrieval: bool = field(default_factory=lambda: os.getenv("USE_HIERARCHICAL_RETRIEVAL", "false").lower() == "true")
 
     def __post_init__(self) -> None:
+        if self.use_hierarchical_retrieval and not self.use_passage_ranking:
+            raise ValueError("Hierarchical retrieval requires USE_PASSAGE_RANKING=true")
+        if self.use_grounded_fallback and not self.use_passage_ranking:
+            raise ValueError("Grounded fallback requires USE_PASSAGE_RANKING=true")
+        if self.use_passage_ranking and (self.use_section_ranking or self.use_reranker):
+            raise ValueError("Passage ranking replaces both section ranking and the BGE reranker")
         if self.top_k < 1 or self.max_tokens < 1:
             raise ValueError("TOP_K and MAX_TOKENS must be positive")
         if not 0 <= self.chunk_overlap < self.chunk_size:
