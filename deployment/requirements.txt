@@ -1,0 +1,3 @@
+--only-binary=:all:
+-r requirements-core.txt
+-r requirements-gguf.txt
