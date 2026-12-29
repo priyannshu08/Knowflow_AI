@@ -1,15 +1,52 @@
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from types import SimpleNamespace
 from itertools import combinations
 
-from src.retriever import HybridRetriever, QUERY_PREFIX, reciprocal_rank_fusion
+from src.config import Settings
+from src.retriever import HybridRetriever, PassageRanker, QUERY_PREFIX, reciprocal_rank_fusion
 from training.retrieval_experiment import budget_measurement, measure, select_budgeted_chunks, summarize
 from training.generate_dataset import prepare_answer_request
 from src.api_client import request_token_bound
 
 
 class RetrieverTests(unittest.TestCase):
+    def test_sibling_search_scopes_to_seed_pages_and_reuses_passage_scores(self) -> None:
+        chunks = [{"chunk_id": str(i), "source_url": "guide" if i < 9 else "elsewhere",
+                   "page_title": "Clients", "heading_path": [], "section": "Client options",
+                   "content": "Set client timeouts."} for i in range(11)]
+        with patch("sentence_transformers.CrossEncoder"), patch("pathlib.Path.is_file", return_value=True):
+            ranker = PassageRanker(chunks, Settings())
+        ranker.model.predict.side_effect = lambda pairs, **kwargs: list(range(len(pairs)))
+        pages = {"guide": chunks[:9], "elsewhere": chunks[9:]}
+        # Use a term with positive BM25 weight in only the target sections.
+        with patch.object(ranker.passage_index, "get_scores", return_value=list(range(11))) as scores:
+            ranker.search("timeouts")
+            result = ranker.sibling_sections("timeouts", pages, [chunks[8], chunks[7]])
+            self.assertEqual(scores.call_count, 1)
+            ranker.search("other question")
+            self.assertEqual(scores.call_count, 2)
+        self.assertEqual(len(result), 5)
+        self.assertTrue(all(c["source_url"] == "guide" and int(c["chunk_id"]) < 7 for c in result))
+        self.assertTrue(all("passage_score" not in c for c in chunks))
+
+    def test_passage_search_recovers_parent_and_preserves_complete_example(self) -> None:
+        chunks = [{"chunk_id": str(i), "page_title": "Guide", "section": f"Section {i}",
+                   "heading_path": ["Timeouts" if i == 0 else "Other"],
+                   "content": ("Intro " * 110 + "\n\nSet client_timeout here.\n\n```python\nclient_timeout = 10\n```"
+                               if i == 0 else "Something unrelated.")} for i in range(4)]
+        original = chunks[0]["content"]
+        with patch("pathlib.Path.is_file", return_value=True), patch("sentence_transformers.CrossEncoder"):
+            ranker = PassageRanker(chunks, Settings())
+        rankings, passages = ranker.search("Timeouts client_timeout")
+        self.assertEqual(rankings, [["0"], ["0"]])
+        self.assertIn("client_timeout", passages["0"])
+        self.assertNotIn("Intro " * 100, passages["0"])
+        ranker.model.predict.return_value = [0.1, 3.0]
+        parents = [chunks[1], chunks[0]]
+        ranker.rerank("Timeouts client_timeout", parents, passages)
+        self.assertEqual(parents[0]["content"], original)
+
     def test_rrf_deduplicates_and_is_one_based(self) -> None:
         scores = reciprocal_rank_fusion([["a", "a", "b"], ["b", "a"]])
         self.assertAlmostEqual(scores["a"], 1 / 61 + 1 / 62)

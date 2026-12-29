@@ -10,6 +10,18 @@ from eval.run_eval import metrics, run
 
 
 class EvaluationTests(unittest.TestCase):
+    def test_citation_scoring_uses_only_one_source_field_outside_code(self) -> None:
+        url = "https://example.org/#guide"
+        row = {"status": "ok", "question": {"answerable": True, "expected_section_url": url}}
+        example = '```python\norigin = "https://localhost"\n```\n'
+        source = "**Source**\n\nGuide\n" + url
+        result = metrics([{**row, "answer": example + source}], "answer", False)
+        self.assertEqual(result["citation_correctness"], 1)
+        self.assertEqual(result["legacy_all_url_correctness"], 0)
+        for text in (url, f"```text\n{source}\n```", source + "\n" + source,
+                     source + "\nhttps://example.org/#other", "```text\n" + source):
+            self.assertEqual(metrics([{**row, "answer": text}], "answer", False)["citation_correctness"], 0)
+
     def test_extractive_evaluation_isolated_and_resumable(self) -> None:
         question = {"id": "fixture", "question": "How does the fixture work?", "answerable": True,
                     "expected_source_page": "https://example.com", "expected_section_url": "https://example.com/#fixture"}
