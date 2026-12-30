@@ -24,4 +24,23 @@ __pycache__/
 *.zip
 *.log
 
+# Generated deployment bundles and local SQLite feedback
+/dist/
+/app/feedback.db
+/app/feedback.db-*
+
+# Evaluation caches, generated reports and local review sheets
+/eval/cache/
+/eval/human_review*.jsonl
+/eval/metrics*.json
+/eval/results.md
+/eval/results_smoke.md
+/eval/results_extractive*.md
+/eval/integrity_report.json
+/eval/negative_audit.json
+/eval/retrieval_only.json
+/eval/url_validation.json
+
+# Local notes
+/RESUME_BULLETS.md
 /README_ARCHIVE.md
